@@ -1,0 +1,16 @@
+# Binarios compilados (se regeneran con: cc -O2 -o fake-redis-server fake-redis-server.c -lpthread)
+/fake-redis-server
+/redis-check-aof
+*.o
+*.dSYM/
+
+# Basura de shell y editores
+&1
+.DS_Store
+
+# Estado de herramientas del agente de desarrollo (no es contenido del proyecto)
+.pi/
+.ruff_cache/
+.harness/gates.json
+.harness/templates/
+.harness/workflows/

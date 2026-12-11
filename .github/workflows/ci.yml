@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Suite oficial (12 suites, 280 casos)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Instalar Tcl (la suite oficial de tests es Tcl)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tcl
+          command -v tclsh >/dev/null 2>&1 || sudo ln -s "$(command -v tclsh8.6)" /usr/local/bin/tclsh
+          echo 'puts [info tclversion]' | tclsh
+
+      - name: Ejecutar las 12 suites (el lanzador recompila los binarios si faltan)
+        run: ./run_all_tests.sh 900
