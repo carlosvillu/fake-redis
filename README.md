@@ -1,5 +1,7 @@
 # fake-redis
 
+**[📊 Dashboard en vivo](https://carlosvillu.github.io/fake-redis/)** (GitHub Pages)
+
 Un clon de **Redis 2.2** escrito íntegramente en C: un único fichero de
 servidor (`fake-redis-server.c`, ~4.800 líneas) más una utilidad de
 comprobación y reparación del log de append (`redis-check-aof.c`).
@@ -110,6 +112,10 @@ push a `master` y en cada pull request contra `master`:
 
 ## Dashboard web
 
+**En vivo (GitHub Pages): <https://carlosvillu.github.io/fake-redis/>** — se
+publica automáticamente en cada push a `master` vía
+`.github/workflows/pages.yml`.
+
 `homepage/index.html` es una página estática que muestra la foto del último
 snapshot de la suite (estado por suite, detalle test-a-test y cobertura de
 comandos). Se regenera con:
@@ -130,7 +136,17 @@ tests/                      suite oficial de Redis 2.2 (vendorizada; no tocar)
 homepage/                   dashboard de progreso (snapshot + generador)
 .harness/specs/             documentación SDD: spec, plan, tareas y verify-report
 .github/workflows/ci.yml    CI (tests en push/PR a master)
+.github/workflows/pages.yml publica el dashboard en GitHub Pages
+LICENSE                    MIT del código propio (tests/ es BSD: tests/COPYING)
 ```
+
+## Licencia
+
+- **Código del proyecto** (servidor, utilidad, homepage, scripts): MIT — ver
+  [`LICENSE`](LICENSE).
+- **`tests/`**: corpus vendorizado de la suite oficial de tests de Redis 2.2,
+  bajo **BSD License**, Copyright (c) Salvatore Sanfilippo — ver
+  [`tests/COPYING`](tests/COPYING).
 
 ## Notas de semántica (Redis 2.2)
 
